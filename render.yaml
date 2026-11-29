@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: stance-online-crmp
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
