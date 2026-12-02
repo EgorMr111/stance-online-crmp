@@ -14,7 +14,7 @@ app.use(helmet({crossOriginEmbedderPolicy:false}));app.use(express.json({limit:"
 app.use(session({store:new PgSession({pool,tableName:"user_sessions",createTableIfMissing:true}),name:"stance.sid",secret:process.env.SESSION_SECRET,resave:false,saveUninitialized:false,cookie:{httpOnly:true,secure:production,sameSite:"lax",maxAge:1209600000}}));
 const authLimit=rateLimit({windowMs:900000,limit:12,message:{error:"Слишком много попыток. Попробуйте позже."}});
 const postLimit=rateLimit({windowMs:60000,limit:8,message:{error:"Слишком часто. Подождите минуту."}});
-const clean=(v,n)=>typeof v==="string"?v.replace(/\\r\\n?/g,"\\n").trim().slice(0,n):"";
+const clean=(v,n)=>typeof v==="string"?v.replace(/\r\n?/g,"\n").trim().slice(0,n):"";
 const auth=(req,res,next)=>req.session.user?next():res.status(401).json({error:"Войдите в аккаунт, чтобы продолжить."});
 const admin=(req,res,next)=>req.session.user?.role==="admin"?next():res.status(403).json({error:"Недостаточно прав."});
 const userView=u=>({id:u.id,username:u.username,role:u.role,createdAt:u.created_at});
