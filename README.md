@@ -1,27 +1,26 @@
-# STANCE ONLINE CRMP — Website
+# STANCE ONLINE CRMP — Forum
 
-Адаптивный промо-сайт проекта STANCE ONLINE CRMP.
+Форум сообщества: регистрация, вход, категории, темы, ответы, поиск и инструменты администратора. Старый промо-сайт сохранён по адресу /landing.html.
 
-## Запуск локально
+## Деплой на Render
+Самый простой способ — Blueprint:
+1. Render → New → Blueprint.
+2. Выбери репозиторий EgorMr111/stance-online-crmp и ветку main.
+3. Render прочитает render.yaml и предложит создать Web Service и PostgreSQL.
+4. Введи ADMIN_USERNAME (3–24 символа: латиница, цифры, _) и ADMIN_PASSWORD (не менее 10 символов).
+5. Подтверди создание ресурсов и дождись Deploy.
 
-Откройте `index.html` в браузере или запустите локальный сервер:
+Если создаёшь вручную: создай PostgreSQL в том же регионе; создай Web Service из этого репозитория; Build Command npm install; Start Command npm start. Добавь DATABASE_URL (Internal Database URL), SESSION_SECRET (случайная строка 32+ символа), NODE_ENV=production, ADMIN_USERNAME и ADMIN_PASSWORD.
 
-```bash
-python -m http.server 8080
-```
+При первом запуске таблицы и разделы создаются автоматически. Администратор создаётся из ADMIN_USERNAME/ADMIN_PASSWORD, если такого ника ещё нет.
 
-Затем откройте http://localhost:8080.
+## Функции
+- Пользовательские аккаунты; пароли хешируются bcrypt.
+- Разделы новостей, общения, гайдов, жалоб, идей, организаций, рынка и поддержки.
+- Создание тем и ответов; поиск.
+- Администратор может закреплять, закрывать и удалять темы, удалять ответы.
+- PostgreSQL хранит данные между перезапусками сервиса.
+- Rate limiting на вход и публикации; сессии с HttpOnly/SameSite cookies.
 
-## Публикация на Render
-
-Создайте **Static Site** и укажите:
-- Repository: `EgorMr111/stance-online-crmp`
-- Branch: `main`
-- Build Command: оставить пустым
-- Publish Directory: `.`
-
-Сайт статический, сборка не требуется.
-
-## Перед запуском проекта
-
-Замените временные ссылки и заглушки в секциях новостей, сообщества и кнопки запуска на реальные данные проекта. Онлайн сервера пока не подключён к игровому серверу.
+## Безопасность
+Не публикуй DATABASE_URL, SESSION_SECRET или пароль администратора. Для локального запуска скопируй .env.example в .env, заполни значения, затем npm install и npm start.
